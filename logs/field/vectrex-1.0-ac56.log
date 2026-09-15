@@ -1,0 +1,28 @@
+Field report, macos9lives user `vectrex`, received 2026-09-07.
+Machine not yet identified. CardBusCompat 1.0 (the version that cannot answer on this
+controller: with 104c:ac56 the ROM binds no socket driver, so nothing is ever published).
+
+=== CardBusCompat 1.0 ===
+Read-only: writes only the config-address selector, which is how any config read is addressed.
+
+--- MACHINE: is there a CardBus bridge? ---
+  bridge vendor-id 0x0000104c
+  bridge device-id 0x0000ac56
+  CardBus bridge FOUND.
+
+--- CARD: what is in the slot? ---
+  No USB 1.1 function published UNDER THE BRIDGE. Either no card is inserted, or
+  Mac OS 9 does not recognise it (some cards are invisible to Mac OS 9 entirely).
+  USB 1.1 functions published in total 0x00000000
+  of those, NEC (vendor 0x1033) 0x00000000
+
+--- MACHINE: can we reach config space the way the extension does? ---
+  Cannot test: no card function is published, so there is no known-good answer to check
+  the raw path against. Insert a CardBus card Mac OS 9 recognises and run this again.
+
+========================= VERDICT =========================
+MACHINE:  UNKNOWN - a CardBus slot exists, but testing it needs a card Mac OS 9 recognises.
+CARD:     NONE - no card detected in the slot.
+===========================================================
+
+A log named 'CardBus Compatibility Log' has been written to your startup disk.
