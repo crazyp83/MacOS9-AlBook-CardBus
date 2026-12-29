@@ -1,10 +1,15 @@
 # CardBus for the 17-inch aluminium PowerBook G4 under Mac OS 9
 
-The PC Card slot on a 17-inch aluminium PowerBook G4 (PowerBook5,1) has never worked under Mac OS 9.
-Insert any card and nothing happens: no icon, no driver, no error. This repository contains a patched
-Mac OS ROM that fixes it, the diagnostic tool used to find the fault, and the complete research record.
+> **Looking for the ROM file? Get it from [MacOS9-G4-Laptop-ROMs](https://github.com/UnexpectedBomb/MacOS9-G4-Laptop-ROMs).**
+> The AlBook ROM file there has the CardBus repair from this repository, and more fixes for AlBooks. This
+> repository stays as the record of how the fault was found.
 
-**It works.** On a PowerBook5,1 running this ROM, measured by the people who tested it:
+The PC Card slot on a 17-inch aluminium PowerBook G4 (PowerBook5,1) has never worked under Mac OS 9.
+Insert any card and nothing happens: no icon, no driver, no error. This repository has the complete
+research record of the repair, the diagnostic tool used to find the fault, and the first ROM file that had
+the repair.
+
+**It works.** On a PowerBook5,1 running that first ROM file, measured by the people who tested it:
 
 | card | result |
 |---|---|
@@ -58,25 +63,28 @@ where it does not differ in exactly one bit, and it is that one.** The fix sets 
 | `scripts/` | the ROM build and verification tooling |
 | `logs/tibook/` | 34 runs on a Titanium PowerBook, the known-good reference |
 | `logs/field/` | 31 runs from testers on real aluminium PowerBooks |
-| `dist/MacOSROM.albook-cb2.hqx` | the patched ROM |
+| `dist/MacOSROM.albook-cb2.hqx` | the first ROM file with the repair, kept for the record. The one to use is in [MacOS9-G4-Laptop-ROMs](https://github.com/UnexpectedBomb/MacOS9-G4-Laptop-ROMs) |
 | `dist/CardBusCompat_v30.hqx` | the diagnostic, ready to run |
 
 ## Installing
 
-⚠ **Back up your existing Mac OS ROM first.** It lives in the System Folder. If anything goes wrong,
-hold Option at the chime, start up from Mac OS X, and put the original back.
+**The ROM file:** download `MacOSROM_AlBook_1.0.bin` from the
+[releases of MacOS9-G4-Laptop-ROMs](https://github.com/UnexpectedBomb/MacOS9-G4-Laptop-ROMs/releases), and follow the steps for
+your PowerBook there:
 
-1. Back up `System Folder:Mac OS ROM`.
-2. Decode `dist/MacOSROM.albook-cb2.hqx` (StuffIt Expander handles BinHex) and put the result in the
-   System Folder, replacing the existing file.
-3. Restart.
+- PowerBook5,1 and other AlBooks: [How to try it](https://github.com/UnexpectedBomb/MacOS9-G4-Laptop-ROMs/blob/main/Other-PowerBooks.md#how-to-try-it)
+- PowerBook5,4: [its own page](https://github.com/UnexpectedBomb/MacOS9-G4-Laptop-ROMs/blob/main/PowerBook5-4.md)
 
-`CardBusCompat` is read-only and safe to run at any time. It writes a log called
+It has the same CardBus repair as the first ROM file here, byte for byte. I haven't gotten any reports of it
+from a PowerBook5,1 yet, so please [tell me](https://github.com/UnexpectedBomb/MacOS9-G4-Laptop-ROMs/issues) how it went. If it makes
+trouble on yours, the file that the results above were measured with is still in `dist/`.
+
+**The diagnostic:** `CardBusCompat` is read-only and safe to run at any time. It writes a log called
 `CardBus Compatibility Log` to your startup disk.
 
 ## What is still untested
 
-- **Sleep and wake with a card inserted.** Nobody has tried it.
+- **Sleep and wake with a card inserted.** I haven't gotten any reports of that yet.
 - **Booting Mac OS 9 from a CardBus drive.** The SeriTek publishes an `AAPL,boot-cookie`, so it
   advertises itself as bootable, but this has not been attempted.
 - **Any card not in the table above.**
